@@ -189,10 +189,67 @@
       "borderStyle": "dashed",
       "borderRadius": 8,
       "zIndex": -1
+    },
+    {
+      "id": "group-12",
+      "name": "NetMapper",
+      "level": "1",
+      "position": {
+        "x": -120.18438083084465,
+        "y": -242.7921506497776
+      },
+      "width": 300,
+      "height": 200,
+      "backgroundColor": "rgba(100, 100, 255, 0.1)",
+      "borderColor": "#f8f8f2",
+      "borderWidth": 2,
+      "borderStyle": "dashed",
+      "borderRadius": 8,
+      "zIndex": -1
     }
   ],
   "networkNodeAnnotations": [],
   "nodeAnnotations": [
+    {
+      "id": "netmapper-db",
+      "position": {
+        "x": -30.081322035736804,
+        "y": -217.9880829447268
+      },
+      "groupId": "group-12"
+    },
+    {
+      "id": "netmapper-s3",
+      "position": {
+        "x": 69.91867796426334,
+        "y": -217.9880829447268
+      },
+      "groupId": "group-12"
+    },
+    {
+      "id": "netmapper-engine",
+      "position": {
+        "x": 109.91867796426334,
+        "y": -117.98808294472681
+      },
+      "groupId": "group-12"
+    },
+    {
+      "id": "netmapper-collector",
+      "position": {
+        "x": 9.918677964263239,
+        "y": -117.98808294472681
+      },
+      "groupId": "group-12"
+    },
+    {
+      "id": "netmapper-api",
+      "position": {
+        "x": -90.08132203573683,
+        "y": -117.98808294472681
+      },
+      "groupId": "group-12"
+    },
     {
       "id": "campus-spine1",
       "position": {
