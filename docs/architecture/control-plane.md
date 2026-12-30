@@ -8,6 +8,7 @@
 | DC-BL ↔ Core (default)            | eBGP AS 65005 ↔ 65500                | on `.100` dot1q subinterface, no IGP |
 | DC-BL ↔ Core (VRF gold)           | eBGP AS 65005 ↔ 65500                | on `.200` dot1q subinterface         |
 | Core1 ↔ Core2 (default)           | OSPF area 0 + iBGP AS 65500          | via Loopback0                        |
+| core3 ↔ core1, core2 (default)    | OSPF area 0 (cost 100) + iBGP AS 65500 | IPv4; IPv6 AF with core1 only     |
 | Core1 ↔ Core2 (VRF gold)          | iBGP AS 65500                        | VRF-aware over `.200` subinterface   |
 | Campus-BL ↔ Core (default / gold) | eBGP AS 66005 ↔ 65500                | same pattern as DC-BL, no IGP        |
 | Campus spine ↔ leaf/BL underlay   | eBGP IPv4 (AS 66000 ↔ 660xx)         |                                      |

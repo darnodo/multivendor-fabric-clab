@@ -23,6 +23,7 @@
 |                 |                | radius              | 172.16.0.76      |
 |                 |                | dns                 | 172.16.0.77      |
 |                 |                | (dead IP, unused)   | 172.16.0.99      |
+| core3           | 172.16.0.12    |                     |                  |
 
 Gateway: `172.16.0.254`. `172.16.0.99` is kept free on purpose: second server for TACACS+,
 RADIUS, DNS and syslog, see [Management plane](../observability/management-plane.md).
@@ -33,7 +34,7 @@ DNS names: `<node>.evpnlab.local` (`configs/coredns/lab.hosts`).
 | Zone   | Range           | Nodes                                                                                      |
 | ------ | --------------- | ------------------------------------------------------------------------------------------ |
 | DC     | `10.0.250.0/24` | dc-spine1 .1, dc-spine2 .2, dc-leaf1-8 .11-.18, BL-dc1 .21, BL-dc2 .22                     |
-| Core   | `10.0.200.0/24` | core1 `10.0.200.1`, core2 `10.0.200.2`                                                     |
+| Core   | `10.0.200.0/24` | core1 `10.0.200.1`, core2 `10.0.200.2`, core3 `10.0.200.3`                                 |
 | Campus | `10.1.250.0/24` | campus-spine1 .1, campus-spine2 .2, campus-leaf1-4 .11-.14, BL-campus1 .21, BL-campus2 .22 |
 
 ## VTEP Loopback1 (`Lo1`) — shared per MLAG pair
@@ -63,6 +64,8 @@ DNS names: `<node>.evpnlab.local` (`configs/coredns/lab.hosts`).
 | Campus-BL ↔ Core (VRF gold)     | `10.0.15.0/31` .. `10.0.15.6/31`                       |
 | Core1 ↔ Core2 (default)         | `10.0.200.128/31`                                      |
 | Core1 ↔ Core2 (VRF gold)        | `10.0.200.130/31`                                      |
+| Core1 ↔ core3 (default)         | `10.0.200.132/31`                                      |
+| Core2 ↔ core3 (default)         | `10.0.200.134/31`                                      |
 | Campus dc-spine1 ↔ leaf/BL      | `10.1.1.0/31` … `10.1.1.10/31`                         |
 | Campus dc-spine2 ↔ leaf/BL      | `10.1.2.0/31` … `10.1.2.10/31`                         |
 | Campus MLAG iBGP SVIs           | `10.1.3.0/31`, `.2/31`, `.4/31`                        |

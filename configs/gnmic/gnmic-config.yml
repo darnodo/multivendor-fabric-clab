@@ -52,6 +52,13 @@ targets:
   campus-leaf4: *vtep_eos_subs
   campus-access1: *common_eos_subs
   # Cisco Catalyst 9000v: insecure gNMI on 50052, no OpenConfig CPU path, no BGP
+  core3:
+    address: core3:50052
+    encoding: json_ietf
+    insecure: true
+    subscriptions:
+      - eos-interfaces
+      - iosxe-memory
   campus-access2:
     address: campus-access2:50052
     encoding: json_ietf

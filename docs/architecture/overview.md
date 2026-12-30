@@ -3,13 +3,13 @@
 | Zone   | Devices                                                                                |
 | ------ | -------------------------------------------------------------------------------------- |
 | DC     | 2 spines, 8 leafs (4 MLAG VTEPs), 2 border leafs (MLAG), 4 access switches, 4 hosts    |
-| Core   | 2 core routers (iBGP AS 65500, OSPF between core1/core2 only, eBGP to DC & Campus BLs) |
+| Core   | 2 core routers (iBGP AS 65500, OSPF between core1/core2, eBGP to DC & Campus BLs), plus `core3` (cat9kv, no transit) |
 | Campus | 2 spines, 4 leafs (2 MLAG VTEPs), 2 border leafs (MLAG), 2 access switches, 2 hosts    |
 
 Key design choices:
 
 - **eBGP** in both fabrics (underlay + EVPN overlay) between spines and leafs / border leafs.
-- **eBGP** (no IGP) between each Border Leaf pair and both Core routers, over directly-connected `/31`s on dot1q subinterfaces (`.100` = default VRF underlay, `.200` = VRF `gold`). OSPF area 0 is scoped to the `core1` ↔ `core2` link only, to keep Loopback0 reachable for the loopback-sourced iBGP session between the cores.
+- **eBGP** (no IGP) between each Border Leaf pair and both Core routers, over directly-connected `/31`s on dot1q subinterfaces (`.100` = default VRF underlay, `.200` = VRF `gold`). OSPF area 0 is scoped to the core routers ([`core3`](multivendor.md) hangs off both), to keep Loopback0 reachable for the loopback-sourced iBGP session between the cores.
 - **MLAG** everywhere there is dual-homing at the fabric layers (leaf pairs, border-leaf pairs, access → leafs, and DC host → access).
 - **Host attachment pattern**:
     - **DC hosts** (servers) are **dual-homed via LACP** to an access switch — typical DC
@@ -36,7 +36,7 @@ Key design choices:
 | DC     | Border Leaf (MLAG) | `dc-border-leaf1`, `dc-border-leaf2`         | 65005 |
 | DC     | Access (L2-only)   | `dc-access1`-`dc-access4`                    | —     |
 | DC     | Host               | `dc-server1`-`dc-server4`                    | —     |
-| Core   | Core router        | `core1`, `core2`                             | 65500 |
+| Core   | Core router        | `core1`, `core2`, `core3` (cat9kv)           | 65500 |
 | Campus | Spine              | `campus-spine1`, `campus-spine2`             | 66000 |
 | Campus | Leaf VTEP1 (MLAG)  | `campus-leaf1`, `campus-leaf2`               | 66001 |
 | Campus | Leaf VTEP2 (MLAG)  | `campus-leaf3`, `campus-leaf4`               | 66002 |

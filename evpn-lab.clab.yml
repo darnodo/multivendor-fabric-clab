@@ -208,6 +208,16 @@ topology:
             mgmt-ipv4: 172.16.0.11
             startup-config: configs/core2.cfg
 
+        # Cisco Catalyst 9000v (4 vCPU, 18 GB RAM). After every deploy: reload for the
+        # license, then configs/core3-routing.cfg (docs/architecture/multivendor.md)
+        core3:
+            kind: cisco_cat9kv
+            image: vrnetlab/cisco_cat9kv:17.15.01
+            mgmt-ipv4: 172.16.0.12
+            startup-config: configs/core3.cfg
+            env:
+                CLAB_MGMT_PASSTHROUGH: "true"
+
         # =====================================================
         # CAMPUS FABRIC
         # =====================================================
@@ -515,6 +525,10 @@ topology:
 
         # Core routers interconnect
         - endpoints: ["core1:eth5", "core2:eth5"]
+
+        # core3 (cat9kv), attached to the two core routers only
+        - endpoints: ["core1:eth6", "core3:Gi1/0/1"]
+        - endpoints: ["core2:eth6", "core3:Gi1/0/2"]
 
         # =====================================================
         # CAMPUS FABRIC LINKS
