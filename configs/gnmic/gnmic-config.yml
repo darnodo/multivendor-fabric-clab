@@ -51,7 +51,14 @@ targets:
   campus-leaf3: *vtep_eos_subs
   campus-leaf4: *vtep_eos_subs
   campus-access1: *common_eos_subs
-  campus-access2: *common_eos_subs
+  # Cisco Catalyst 9000v: insecure gNMI on 50052, no OpenConfig CPU path, no BGP
+  campus-access2:
+    address: campus-access2:50052
+    encoding: json_ietf
+    insecure: true
+    subscriptions:
+      - eos-interfaces
+      - iosxe-memory
 
 subscriptions:
   eos-interfaces:
@@ -61,6 +68,12 @@ subscriptions:
     paths:
       - /interfaces/interface/state/oper-status
       - /interfaces/interface/state/counters
+  iosxe-memory:
+    mode: stream
+    stream-mode: sample
+    sample-interval: 10s
+    paths:
+      - /system/memory/state
   eos-bgp:
     mode: stream
     stream-mode: sample

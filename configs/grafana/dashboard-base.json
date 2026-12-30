@@ -182,13 +182,13 @@
         {
           "refId": "A",
           "datasource": { "type": "prometheus", "uid": "__DATASOURCE_UID__" },
-          "expr": "sum by (site) (rate(interfaces_interface_state_counters_in_octets{site=~\"$site\", interface!~\"Management.*\"}[5m]) * 8)",
+          "expr": "sum by (site) (rate(interfaces_interface_state_counters_in_octets{site=~\"$site\", interface!~\"Management.*|GigabitEthernet0/0\"}[5m]) * 8)",
           "legendFormat": "{{site}} in"
         },
         {
           "refId": "B",
           "datasource": { "type": "prometheus", "uid": "__DATASOURCE_UID__" },
-          "expr": "-sum by (site) (rate(interfaces_interface_state_counters_out_octets{site=~\"$site\", interface!~\"Management.*\"}[5m]) * 8)",
+          "expr": "-sum by (site) (rate(interfaces_interface_state_counters_out_octets{site=~\"$site\", interface!~\"Management.*|GigabitEthernet0/0\"}[5m]) * 8)",
           "legendFormat": "{{site}} out"
         }
       ]

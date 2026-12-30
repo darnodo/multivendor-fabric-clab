@@ -6,6 +6,7 @@
 - [Addressing](architecture/addressing.md) — management, Loopback0, Loopback1, underlay P2P, host addressing
 - [Control Plane](architecture/control-plane.md) — BGP/OSPF matrix per segment
 - [VXLAN](architecture/vxlan.md) — L2/L3 VNI mapping, VRF `gold`, RD convention
+- [Multivendor](architecture/multivendor.md): Catalyst 9000v node, IOS-XE gaps
 
 ## Operations
 

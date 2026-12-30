@@ -41,7 +41,7 @@ Key design choices:
 | Campus | Leaf VTEP1 (MLAG)  | `campus-leaf1`, `campus-leaf2`               | 66001 |
 | Campus | Leaf VTEP2 (MLAG)  | `campus-leaf3`, `campus-leaf4`               | 66002 |
 | Campus | Border Leaf (MLAG) | `campus-border-leaf1`, `campus-border-leaf2` | 66005 |
-| Campus | Access (L2-only)   | `campus-access1`, `campus-access2`           | —     |
+| Campus | Access (L2-only)   | `campus-access1`, `campus-access2` (cat9kv)  | —     |
 | Campus | Host               | `campus-host1`, `campus-host2`               | —     |
 | Mgmt   | Telemetry          | `gnmic`, `prometheus`                        | -     |
 | Mgmt   | Management services | `loki`, `alloy`, `grafana`, `tacacs`, `radius`, `dns` ([Management plane](../observability/management-plane.md)) | -     |
@@ -79,6 +79,7 @@ Host-facing ports:
 
 - **DC access switches** run a `Port-Channel1` trunk (VLANs allowed per host) for a host
   dual-homed in LACP (two physical links, one bond on the Linux side).
-- **Campus access switches** use a plain `Ethernet3` in `switchport mode access` with
+- **Campus access switches** use a plain `Ethernet3` (`Gi1/0/3` on the Catalyst
+  [`campus-access2`](multivendor.md)) in `switchport mode access` with
   BPDU guard + portfast — the host connects with a single Ethernet link and no bonding.
 

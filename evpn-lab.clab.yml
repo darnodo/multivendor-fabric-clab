@@ -262,10 +262,15 @@ topology:
             mgmt-ipv4: 172.16.0.61
             startup-config: configs/campus-access1.cfg
 
+        # Cisco Catalyst 9000v (4 vCPU, 18 GB RAM, 12-16 min to boot)
         campus-access2:
-            kind: arista_ceos
+            kind: cisco_cat9kv
+            image: vrnetlab/cisco_cat9kv:17.15.01
             mgmt-ipv4: 172.16.0.62
             startup-config: configs/campus-access2.cfg
+            env:
+                # Gi0/0 holds the mgmt IP itself, it is the address LLDP advertises
+                CLAB_MGMT_PASSTHROUGH: "true"
 
         # Campus Hosts - single-attached to access switch (enterprise user endpoint pattern)
         campus-host1:
@@ -539,9 +544,9 @@ topology:
         # Campus Access switch uplinks to leaf MLAG pairs (dual-homed via LACP)
         - endpoints: ["campus-leaf1:eth1", "campus-access1:eth1"]
         - endpoints: ["campus-leaf2:eth1", "campus-access1:eth2"]
-        - endpoints: ["campus-leaf3:eth1", "campus-access2:eth1"]
-        - endpoints: ["campus-leaf4:eth1", "campus-access2:eth2"]
+        - endpoints: ["campus-leaf3:eth1", "campus-access2:Gi1/0/1"]
+        - endpoints: ["campus-leaf4:eth1", "campus-access2:Gi1/0/2"]
 
         # Campus Host connections to access switches (single link, enterprise user endpoint)
         - endpoints: ["campus-access1:eth3", "campus-host1:eth1"]
-        - endpoints: ["campus-access2:eth3", "campus-host2:eth1"]
+        - endpoints: ["campus-access2:Gi1/0/3", "campus-host2:eth1"]

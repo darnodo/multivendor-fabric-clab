@@ -2,6 +2,7 @@
   "freeTextAnnotations": [],
   "freeShapeAnnotations": [],
   "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
   "groupStyleAnnotations": [
     {
       "id": "group-1",
@@ -318,7 +319,8 @@
       "position": {
         "x": 320,
         "y": 540
-      }
+      },
+      "interfacePattern": "Gi1/0/{n}"
     },
     {
       "id": "campus-host1",

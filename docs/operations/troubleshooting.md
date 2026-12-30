@@ -28,9 +28,17 @@ show interfaces Ethernet11 | include error|drop|discard
 - Underlay P2P links (spine↔leaf/BL, BL↔Core, Core↔Core) run MTU `9214`; check MTU
   mismatches first when an eBGP session won't come up.
 
+## Deployment
+
+| Issue | Cause | Fix |
+|-------|-------|-----|
+| `dc-server*`: `ip link add bond0` fails | host module `bonding` not loaded | `sudo modprobe bonding`; if `tls` is disabled in `/etc/modprobe.d`, `bonding` cannot load without it |
+| `deploy` fails on `netmapper-api: namespace path not available` | the process exits (no DB login yet) before containerlab wires it, other nodes are cancelled | redeploy with `--reconfigure`, or `--node-filter` without it and start it by hand |
+| `campus-access2` ports `notconnect` after `Startup complete` | data plane still starting | wait ~4 min |
+
 ## Layer 2: Access (L2-only switches)
 
-`dc-access1`-`dc-access4` and `campus-access1`/`campus-access2` sit between the leafs
+`dc-access1`-`dc-access4` and `campus-access1`/`campus-access2` (IOS-XE: [Multivendor](../architecture/multivendor.md)) sit between the leafs
 and the hosts. They run `spanning-tree mode mstp` with
 `spanning-tree edge-port bpduguard default`, and are LACP-bonded to their leaf MLAG
 pair over `Port-Channel10` (trunk).

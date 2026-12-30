@@ -5,6 +5,8 @@
 - ContainerLab
 - Docker
 - Arista cEOS image, imported locally and tagged `ceos:4.36.0F`
+- `vrnetlab/cisco_cat9kv:17.15.01` image, `/dev/kvm`, 18 GB RAM for that node ([Multivendor](../architecture/multivendor.md))
+- Host kernel module `bonding` (LACP on the DC servers): `lsmod | grep bonding`
 
 ## Import the cEOS image
 
@@ -14,6 +16,10 @@ cEOS is not redistributable, so it isn't pulled from any registry — download t
 ```bash
 docker import cEOS64-lab-4.36.0F.tar.xz ceos:4.36.0F
 ```
+
+## Load the Cat9kv image
+
+A `docker save` archive of the vrnetlab image: `docker load -i <archive>` (not `docker import`).
 
 ## Deploy the Lab
 

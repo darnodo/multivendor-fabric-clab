@@ -1,6 +1,6 @@
 # SNMP
 
-SNMPv3 read-only agent enabled on every Arista `cEOS` node (DC, Core, Campus — 28 nodes),
+SNMPv3 read-only agent enabled on every Arista `cEOS` node (DC, Core, Campus — 27 nodes; the Catalyst `campus-access2` has the same credentials, see [Multivendor](../architecture/multivendor.md)),
 reachable on the management network (`Management0`, VRF `default`, UDP `161`).
 Main consumer: NetMapper (device inventory, LLDP neighbours via `LLDP-MIB`).
 

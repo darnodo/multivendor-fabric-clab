@@ -4,7 +4,7 @@ Syslog from every `cEOS` node and logs from the AAA servers go through Grafana A
 Loki, and are queried from Grafana next to the Prometheus metrics.
 
 ```
-28 cEOS ── UDP 514  (RFC5424) ──┐
+27 cEOS + 1 cat9kv ─ UDP 514 (RFC5424) ─┐
 tac_plus-ng ── UDP 1514 (RFC3164) ──┼─> alloy (.73) ──> loki (.72) <── grafana (.74)
 FreeRADIUS ── UDP 1515 (busybox relay) ┘
 ```
