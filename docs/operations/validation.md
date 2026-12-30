@@ -268,7 +268,7 @@ Local fallback: `docker stop clab-arista-evpn-fabric-tacacs`, SSH still works af
 
 ```bash
 ssh admin@clab-arista-evpn-fabric-campus-access1 "show dot1x hosts"   # campus-user1, EAPOL
-ssh admin@clab-arista-evpn-fabric-campus-access2 "show dot1x hosts"   # aa:c1:ab:60:02:01, MBA
+ssh admin@clab-arista-evpn-fabric-campus-access2 "show access-session interface gi1/0/3 details"   # IOS-XE, unauthorized in open mode
 ssh admin@clab-arista-evpn-fabric-campus-access1 "show radius"
 ```
 

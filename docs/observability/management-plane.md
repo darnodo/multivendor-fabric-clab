@@ -1,7 +1,7 @@
 # Management plane
 
 Management services running as containerlab nodes on the mgmt subnet, and the matching
-config block on every Arista `cEOS` node (28 nodes). Main consumers: the lab itself
+config block on every Arista `cEOS` node (27 nodes; the Catalyst `campus-access2` has the same credentials, see [Multivendor](../architecture/multivendor.md)). Main consumers: the lab itself
 (playground for the services) and NetMapper (management-plane inventory, darnodo/NetMapper#25).
 
 > **Shared lab values.** Every password, key and community below is committed on purpose,
@@ -96,7 +96,7 @@ Everything stays in VRF `default` (`Management0` is not in a management VRF).
 | RADIUS     | `radius-server host 172.16.0.76`, `.99`, group `LAB-RADIUS`, timeout 2 s, source `Management0` |
 | AAA dot1x  | `aaa authentication dot1x default group LAB-RADIUS`, `aaa accounting dot1x default start-stop group LAB-RADIUS` |
 | 802.1X     | `dot1x system-auth-control`; `Ethernet3`: `dot1x pae authenticator`, `dot1x port-control auto` |
-| MAB        | `campus-access2` `Ethernet3`: `dot1x mac based authentication`                              |
+| MAB        | `campus-access2` `Gi1/0/3` (IOS-XE): `mab`, open mode, [not effective](../architecture/multivendor.md#gaps) |
 
 ## TACACS+ behaviour
 
@@ -116,7 +116,7 @@ Every user that logs in must therefore exist in `configs/tacacs/tac_plus-ng.cfg`
 | Host           | Switch port            | Method                         | VLAN |
 | -------------- | ---------------------- | ------------------------------ | ---- |
 | `campus-host1` | `campus-access1` `Et3` | 802.1X PEAP-MSCHAPv2 (`wpa_supplicant`) | 60   |
-| `campus-host2` | `campus-access2` `Et3` | MAB, fixed MAC `aa:c1:ab:60:02:01` | 70   |
+| `campus-host2` | `campus-access2` `Gi1/0/3` | MAB, fixed MAC `aa:c1:ab:60:02:01` ([open mode](../architecture/multivendor.md#gaps)) | 70 |
 
 - The port blocks all traffic until the host is authorized.
 - `dot1x pae authenticator` is required: without it EOS accepts the rest of the config

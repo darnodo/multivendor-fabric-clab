@@ -8,7 +8,7 @@ An extended Arista BGP EVPN-VXLAN multi-fabric lab using ContainerLab and cEOS. 
 | ------ | -------------------------------------------------------------------------------------- |
 | DC     | 2 spines, 8 leafs (4 MLAG VTEPs), 2 border leafs (MLAG), 4 access switches, 4 hosts    |
 | Core   | 2 core routers (iBGP AS 65500, OSPF between core1/core2 only, eBGP to DC & Campus BLs) |
-| Campus | 2 spines, 4 leafs (2 MLAG VTEPs), 2 border leafs (MLAG), 2 access switches, 2 hosts    |
+| Campus | 2 spines, 4 leafs (2 MLAG VTEPs), 2 border leafs (MLAG), 2 access switches (`campus-access2`: Cisco Catalyst 9000v), 2 hosts |
 
 ## 📐 Topology
 
@@ -21,6 +21,7 @@ An extended Arista BGP EVPN-VXLAN multi-fabric lab using ContainerLab and cEOS. 
 - ContainerLab
 - Docker
 - Arista cEOS image, imported locally and tagged `ceos:4.36.0F`
+- Cisco Catalyst 9000v image `vrnetlab/cisco_cat9kv:17.15.01` for `campus-access2`, `/dev/kvm` ([details](docs/architecture/multivendor.md))
 
 ### Deploy the Lab
 
@@ -65,6 +66,7 @@ Full documentation lives under [`docs/`](docs/README.md):
 - [Addressing](docs/architecture/addressing.md)
 - [Control Plane](docs/architecture/control-plane.md)
 - [VXLAN](docs/architecture/vxlan.md)
+- [Multivendor](docs/architecture/multivendor.md)
 - [Deploy](docs/operations/deploy.md)
 - [Validation](docs/operations/validation.md)
 - [Troubleshooting](docs/operations/troubleshooting.md)
