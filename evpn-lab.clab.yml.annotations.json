@@ -13,7 +13,7 @@
         "y": 235.43048452777563
       },
       "width": 384,
-      "height": 186,
+      "height": 270,
       "backgroundColor": "rgba(100, 100, 255, 0.1)",
       "borderColor": "#bbbebf",
       "borderWidth": 2,
@@ -349,6 +349,14 @@
         "x": 1180,
         "y": 300
       }
+    },
+    {
+      "id": "core3",
+      "position": {
+        "x": 1060,
+        "y": 440
+      },
+      "interfacePattern": "Gi1/0/{n}"
     },
     {
       "id": "dc-border-leaf1",

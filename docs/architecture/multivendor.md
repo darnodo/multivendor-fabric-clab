@@ -19,6 +19,24 @@ replaces ([issue #1](https://github.com/darnodo/multivendor-fabric-clab/issues/1
 If the image was loaded with `docker import` instead of `docker load`, it has no
 entrypoint and the node cannot start.
 
+## core3
+
+Second Catalyst ([issue #2](https://github.com/darnodo/multivendor-fabric-clab/issues/2)): same image and management plane,
+mgmt `172.16.0.12`, linked to `core1`/`core2` `Ethernet6` only, MTU 1500 (a Cat9kv cannot do 9214).
+It gives NetMapper IOS-XE routing outputs; it carries no transit, no VRF `gold`, no EVPN.
+
+OSPF and BGP are **not** applied at boot: redo after every deploy.
+
+| Step | On `core3`, as `admin` |
+| ---- | ---------------------- |
+| 1. License (BGP needs `network-advantage`) | `write memory`, `reload` |
+| 2. Routing | send `configs/core3-routing.cfg` |
+
+Seen on the first deploy (2026-12-30):
+
+- First boot: `fed_vngwc` crash and self-reload (46 min to boot), then `CVAC-3-CONFIG_ERROR` (4 errors); `netconf-yang` was missing afterwards (now also set in `configs/core3.cfg`).
+- `Gi1/0/1` stayed `notconnect` until `shutdown` / `no shutdown`.
+
 ## Gaps
 
 | Area | EOS | IOS-XE on this image |

@@ -6,6 +6,7 @@
 172.16.0.4     dc-border-leaf2.evpnlab.local
 172.16.0.10    core1.evpnlab.local
 172.16.0.11    core2.evpnlab.local
+172.16.0.12    core3.evpnlab.local
 172.16.0.20    campus-spine1.evpnlab.local
 172.16.0.21    campus-spine2.evpnlab.local
 172.16.0.22    campus-border-leaf1.evpnlab.local
